@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    # Prevent Directory Listing
+    Options -Indexes
+    
+    # Redirect all requests to public folder
+    RewriteEngine On
+    
+    # Allow direct access to install.php and fix-500-error.php (kurulum ve düzeltme scriptleri)
+    RewriteCond %{REQUEST_URI} !^/install\.php$
+    RewriteCond %{REQUEST_URI} !^/fix-500-error\.php$
+    
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+
